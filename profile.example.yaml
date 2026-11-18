@@ -1,0 +1,28 @@
+# Copy this file to profile.yaml and fill it in. profile.yaml is git-ignored.
+# Eligibility is checked from these values; they are also used to fill forms/emails
+# (only for drives you approve).
+name: "Your Full Name"
+reg_no: "22XXX0000"
+email: "you@vitstudent.ac.in"
+phone: "9999999999"
+grad_year: 2026
+cgpa: 8.0
+tenth_percent: 90
+twelfth_percent: 90
+current_backlogs: 0
+
+# Every way a mail might name your branch. Matching is case-insensitive substring.
+branch_aliases: ["CSE", "Computer Science", "Computer Science and Engineering", "B.Tech CSE"]
+
+# Resume attached to approved email applications.
+resume_path: "C:\\path\\to\\resume.pdf"
+
+# Anything else forms commonly ask. Keys are free-form; the model matches them to questions.
+extra:
+  date_of_birth: "2004-01-31"
+  gender: ""
+  programme: "B.Tech"
+  github: ""
+  linkedin: ""
+  skills: ["Python", "Java"]
+  current_address: ""

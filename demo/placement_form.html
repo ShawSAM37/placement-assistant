@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Acme Technologies - Campus Recruitment 2027 (demo form)</title>
+<style>
+  body { background: #f0ebf8; font-family: Roboto, Arial, sans-serif; margin: 0; padding: 24px 0 60px; color: #202124; }
+  .wrap { width: 640px; margin: 0 auto; }
+  .card { background: #fff; border: 1px solid #dadce0; border-radius: 8px; padding: 22px 24px; margin-bottom: 12px; }
+  .title { border-top: 10px solid #673ab7; }
+  h1 { font-size: 28px; font-weight: 400; margin: 0 0 10px; }
+  .desc { font-size: 14px; color: #5f6368; }
+  [role=heading] { font-size: 16px; margin-bottom: 14px; }
+  input[type=text], input[type=date], textarea { width: 100%; box-sizing: border-box; border: 0; border-bottom: 1px solid #bdc1c6;
+        padding: 8px 0; font-size: 14px; outline: none; background: transparent; }
+  textarea { height: 60px; }
+  [role=radio], [role=checkbox] { display: inline-flex; align-items: center; margin: 0 22px 8px 0; cursor: pointer; font-size: 14px; }
+  [role=radio]::before { content: ""; width: 16px; height: 16px; border: 2px solid #5f6368; border-radius: 50%; margin-right: 10px; box-sizing: border-box; }
+  [role=radio][aria-checked=true]::before { border-color: #673ab7; background: radial-gradient(#673ab7 45%, #fff 50%); }
+  [role=checkbox]::before { content: ""; width: 16px; height: 16px; border: 2px solid #5f6368; border-radius: 2px; margin-right: 10px; box-sizing: border-box; }
+  [role=checkbox][aria-checked=true]::before { background: #673ab7; border-color: #673ab7; }
+  [role=radiogroup], .opts { display: flex; flex-wrap: wrap; }
+  .file { border: 1px solid #dadce0; border-radius: 4px; padding: 8px 14px; color: #673ab7; display: inline-block; font-size: 14px; }
+  [role=button] { display: inline-block; background: #673ab7; color: #fff; padding: 9px 24px; border-radius: 4px; cursor: pointer; font-size: 14px; margin-right: 10px; }
+  .page { font-size: 12px; color: #5f6368; margin: 6px 0 10px; }
+  .ok { background: #fff; padding: 30px; border-radius: 8px; border-top: 10px solid #673ab7; }
+</style>
+</head>
+<body>
+<div class="wrap" id="root"></div>
+<script>
+const radio = (opts) => `<div role="radiogroup">` + opts.map(o =>
+  `<div role="radio" tabindex="0" aria-checked="false" aria-label="${o}" data-value="${o}"
+     onclick="[...this.parentNode.children].forEach(c=>c.setAttribute('aria-checked','false'));this.setAttribute('aria-checked','true')"><span>${o}</span></div>`).join("") + `</div>`;
+const checks = (opts) => `<div class="opts">` + opts.map(o =>
+  `<div role="checkbox" tabindex="0" aria-checked="false" aria-label="${o}" data-answer-value="${o}"
+     onclick="this.setAttribute('aria-checked', this.getAttribute('aria-checked')=='true'?'false':'true')"><span>${o}</span></div>`).join("") + `</div>`;
+const text = () => `<input type="text" aria-label="answer">`;
+const q = (label, body, req) => `<div role="listitem" class="card"><div role="heading">${label}${req ? ' *' : ''}</div>${body}</div>`;
+
+const PAGE1 = [
+  q("Full Name (as per college records)", text(), true),
+  q("Registration Number", text(), true),
+  q("VIT Email ID", text(), true),
+  q("Mobile Number", text(), true),
+  q("Date of Birth", `<input type="date">`, true),
+  q("Gender", radio(["Male", "Female", "Other"]), true),
+  q("Branch", radio(["CSE", "IT", "ECE", "EEE", "Mechanical", "Civil"]), true),
+  q("Current CGPA", text(), true),
+  q("10th Percentage", text(), true),
+  q("12th Percentage", text(), true),
+  q("Do you have any current (standing) backlogs?", radio(["Yes", "No"]), true),
+].join("");
+const PAGE2 = [
+  q("Preferred work location(s)", checks(["Bengaluru", "Hyderabad", "Chennai", "Pune", "Anywhere in India"]), false),
+  q("Technical skills", checks(["Python", "Java", "C++", "SQL", "Azure", "Docker", "MATLAB", "React"]), false),
+  q("LinkedIn profile URL", text(), false),
+  q("GitHub profile URL", text(), false),
+  q("Aadhaar number", text(), true),
+  q("Do you currently hold a job offer from another company?", radio(["Yes", "No"]), true),
+  q("Expected CTC (LPA)", text(), false),
+  q("Why do you want to join Acme Technologies?", `<textarea aria-label="answer"></textarea>`, false),
+  q("Upload your resume (PDF)", `<label class="file">Add file<input type="file" accept=".pdf" style="display:none"
+      onchange="this.parentNode.firstChild.textContent = this.files[0].name + ' '"></label>`, true),
+  q("I declare that the information provided is true and I agree to the placement policy", checks(["I agree"]), true),
+].join("");
+
+const head = `<div class="card title"><h1>Acme Technologies - Campus Recruitment 2027</h1>
+  <div class="desc">Software Engineer | 14 LPA | Eligible: B.Tech CSE / IT / ECE, 2027 batch.<br>(Demo form for testing the placement assistant. Nothing is sent anywhere.)</div></div>`;
+const root = document.getElementById("root");
+// Like Google Forms: a required question left empty blocks Next / Submit and shows an alert.
+function valid() {
+  let ok = true;
+  document.querySelectorAll('[role=listitem]').forEach(el => {
+    el.querySelectorAll('[role=alert]').forEach(a => a.remove());
+    if (!/\*\s*$/.test(el.querySelector('[role=heading]').innerText)) return;
+    let filled = false;
+    const t = el.querySelector('input[type=text],input[type=date],textarea');
+    if (t) filled = t.value.trim() !== '';
+    if (el.querySelector('[role=radio]')) filled = !!el.querySelector('[role=radio][aria-checked=true]');
+    if (el.querySelector('[role=checkbox]')) filled = !!el.querySelector('[role=checkbox][aria-checked=true]');
+    const f = el.querySelector('input[type=file]');
+    if (f) filled = f.files.length > 0;
+    if (!filled) {
+      ok = false;
+      el.insertAdjacentHTML('beforeend', '<div role="alert" style="color:#d93025;font-size:12px;margin-top:8px">This is a required question</div>');
+    }
+  });
+  return ok;
+}
+function page1() { root.innerHTML = head + `<div class="page">Page 1 of 2</div>` + PAGE1 +
+  `<div role="button" tabindex="0" onclick="if(valid())page2()">Next</div>`; }
+function page2() { root.innerHTML = `<div class="page">Page 2 of 2</div>` + PAGE2 +
+  `<div role="button" tabindex="0" onclick="if(valid())done()">Submit</div>`; }
+function done() { root.innerHTML = `<div class="ok"><h1>Acme Technologies - Campus Recruitment 2027</h1><p>Your response has been recorded.</p></div>`; }
+page1();
+</script>
+</body>
+</html>

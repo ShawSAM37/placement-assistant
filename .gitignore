@@ -1,0 +1,6 @@
+.env
+profile.yaml
+data/
+__pycache__/
+*.pyc
+.pytest_cache/

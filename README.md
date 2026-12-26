@@ -112,3 +112,7 @@ the dry-run default until you have watched it behave on real drives, and always 
 ## License
 
 [MIT](LICENSE)
+
+## Author
+
+Sameer Shaw — [shawsam37.github.io](https://shawsam37.github.io) · [GitHub](https://github.com/ShawSAM37)
